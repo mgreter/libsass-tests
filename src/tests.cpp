@@ -223,7 +223,6 @@ struct SassValue* fn_##fn(struct SassValue* s_args, struct SassCompiler* comp, v
     return sass_make_error("You must pass a number into " #fn); \
   } \
   struct SassValue* result = sass_clone_value(cont); \
-  sass_delete_value(sass_##get_fn(result, sass_number_get_value(item))); \
   sass_##fn(result, sass_number_get_value(item), sass_clone_value(sass_list_get_value(s_args, 2))); \
   return result; \
 } \
