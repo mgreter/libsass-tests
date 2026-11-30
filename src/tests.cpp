@@ -127,7 +127,7 @@ struct SassValue* fn_##fn(struct SassValue* s_args, struct SassCompiler* comp, v
     return sass_make_error("You must pass a string into " #fn); \
   } \
   struct SassValue* result = sass_clone_value(inp); \
-  sass_##fn(result, strdup(sass_string_get_value(arg))); \
+  sass_##fn(result, sass_string_get_value(arg)); \
   return result; \
 } \
 
